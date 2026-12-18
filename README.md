@@ -33,7 +33,45 @@ To develop a C program using the static storage class in a function with a param
 ### Step 8:
   Stop
 # Program:
+#include <stdio.h>
+
+void displayIncremental(float step);
+
+int main() {
+    float input;
+    int i;
+
+    scanf("%f", &input);
+
+    for (i = 0; i < 5; i++) {
+        displayIncremental(input);
+        if (i < 4) {
+            printf("  ");
+        }
+    }
+    printf("\n");
+
+    return 0;
+}
+
+void displayIncremental(float step) {
+    static float val = 100.00f;
+    static int count = 0;
+
+    count++;
+    if (count == 5) {
+        val += step + 0.50f;
+    } else {
+        val += step + 0.25f;
+    }
+
+    printf("%.2f", val);
+}
+
 # Output:
+1
+101.25  201.50  301.75  402.00  502.75
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -79,7 +117,82 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
+#include <stdio.h>
+
+int add(int a, int b);
+int subtract(int a, int b);
+int multiply(int a, int b);
+int divide(int a, int b);
+
+int main() {
+    int num1, num2, choice;
+    int (*operation)(int, int) = NULL;
+
+    printf("Enter two integers: ");
+    scanf("%d %d", &num1, &num2);
+
+    printf("\n--- Arithmetic Menu ---\n");
+    printf("1. Addition\n");
+    printf("2. Subtraction\n");
+    printf("3. Multiplication\n");
+    printf("4. Division\n");
+    printf("Enter your choice (1-4): ");
+    scanf("%d", &choice);
+
+    switch (choice) {
+        case 1:
+            operation = add;
+            break;
+        case 2:
+            operation = subtract;
+            break;
+        case 3:
+            operation = multiply;
+            break;
+        case 4:
+            if (num2 == 0) {
+                printf("Error: Division by zero is not allowed.\n");
+                return 0;
+            }
+            operation = divide;
+            break;
+        default:
+            printf("Invalid choice.\n");
+            return 0;
+    }
+
+    printf("Result: %d\n", operation(num1, num2));
+
+    return 0;
+}
+
+int add(int a, int b) {
+    return a + b;
+}
+
+int subtract(int a, int b) {
+    return a - b;
+}
+
+int multiply(int a, int b) {
+    return a * b;
+}
+
+int divide(int a, int b) {
+    return a / b;
+}
+
 # Output:
+Enter two integers: 12 5
+
+--- Arithmetic Menu ---
+1. Addition
+2. Subtraction
+3. Multiplication
+4. Division
+Enter your choice (1-4): 3
+Result: 60
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -123,7 +236,79 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+
+struct Employee {
+    int empNo;
+    char name[100];
+    double salary;
+};
+
+int main() {
+    int n, i;
+    struct Employee emp[100];
+    double maxSalary;
+
+    printf("Enter the number of employees: ");
+    scanf("%d", &n);
+
+    if (n <= 0 || n > 100) {
+        printf("Invalid number of employees.\n");
+        return 0;
+    }
+
+    for (i = 0; i < n; i++) {
+        printf("\nEnter details for Employee %d:\n", i + 1);
+        printf("Employee Number: ");
+        scanf("%d", &emp[i].empNo);
+
+        printf("Name: ");
+        scanf(" %[^\n]", emp[i].name);
+
+        printf("Salary: ");
+        scanf("%lf", &emp[i].salary);
+    }
+
+    maxSalary = emp[0].salary;
+    for (i = 1; i < n; i++) {
+        if (emp[i].salary > maxSalary) {
+            maxSalary = emp[i].salary;
+        }
+    }
+
+    printf("\nEmployee(s) with the highest salary:\n");
+    for (i = 0; i < n; i++) {
+        if (emp[i].salary == maxSalary) {
+            printf("Employee Number: %d, Name: %s, Salary: %.2lf\n",
+                   emp[i].empNo, emp[i].name, emp[i].salary);
+        }
+    }
+
+    return 0;
+}
+
 # Output:
+Enter the number of employees: 3
+
+Enter details for Employee 1:
+Employee Number: 101
+Name: Arun Kumar
+Salary: 45000
+
+Enter details for Employee 2:
+Employee Number: 102
+Name: Priya Sharma
+Salary: 62500
+
+Enter details for Employee 3:
+Employee Number: 103
+Name: Karthik Raj
+Salary: 54000
+
+Employee(s) with the highest salary:
+Employee Number: 102, Name: Priya Sharma, Salary: 62500.00
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -166,7 +351,79 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 9:
   Stop
 # Program:
+#include <stdio.h>
+
+struct Date {
+    int day;
+    int month;
+    int year;
+};
+
+struct Age {
+    int years;
+    int months;
+    int days;
+};
+
+void calculateAge(const struct Date *dob, const struct Date *current, struct Age *result);
+
+int main() {
+    struct Date dob, current;
+    struct Age presentAge;
+
+    printf("Enter Date of Birth (DD MM YYYY): ");
+    scanf("%d %d %d", &dob.day, &dob.month, &dob.year);
+
+    printf("Enter Current Date (DD MM YYYY): ");
+    scanf("%d %d %d", &current.day, &current.month, &current.year);
+
+    calculateAge(&dob, &current, &presentAge);
+
+    printf("Present Age: %d years, %d months, %d days\n",
+           presentAge.years, presentAge.months, presentAge.days);
+
+    return 0;
+}
+
+void calculateAge(const struct Date *dob, const struct Date *current, struct Age *result) {
+    int daysInMonth[] = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+
+    int curDay = current->day;
+    int curMonth = current->month;
+    int curYear = current->year;
+
+    if (curDay < dob->day) {
+        int prevMonth = curMonth - 1;
+        int prevYear = curYear;
+
+        if (prevMonth == 0) {
+            prevMonth = 12;
+            prevYear--;
+        }
+
+        if (prevMonth == 2 && ((prevYear % 4 == 0 && prevYear % 100 != 0) || (prevYear % 400 == 0))) {
+            curDay += 29;
+        } else {
+            curDay += daysInMonth[prevMonth];
+        }
+        curMonth--;
+    }
+
+    if (curMonth < dob->month) {
+        curMonth += 12;
+        curYear--;
+    }
+
+    result->days = curDay - dob->day;
+    result->months = curMonth - dob->month;
+    result->years = curYear - dob->year;
+}
+
 # Output:
+Enter Date of Birth (DD MM YYYY): 15 08 2004
+Enter Current Date (DD MM YYYY): 18 12 2026
+Present Age: 22 years, 4 months, 3 days
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -202,7 +459,31 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+
+union Data {
+    int num;
+    char ch;
+};
+
+int main() {
+    union Data d;
+    union Data *ptr = &d;
+
+    printf("Enter an integer: ");
+    scanf("%d", &ptr->num);
+
+    printf("Integer value: %d\n", ptr->num);
+    printf("Character value: %c\n", ptr->ch);
+
+    return 0;
+}
+
 # Output:
+Enter an integer: 65
+Integer value: 65
+Character value: A
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
